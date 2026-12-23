@@ -1,0 +1,25 @@
+# Personal archives and exports
+.devgrow/
+state.json
+.write.lock
+.state-*
+devgrow-*.html
+devgrow-*.md
+devgrow-*.json
+week.html
+reports/
+.env
+.env.*
+*.local
+*.bak
+
+# Build output and local tools
+dist/
+__pycache__/
+*.py[cod]
+.venv/
+.coverage
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevGrow · 在工作中学会判断"
+  short_description: "完成当前任务，顺带点明关键判断，必要时用一句话示范如何把需求问准"
+  default_prompt: "用 $devgrow 帮我完成这件事。如果遗漏的条件会影响结果，顺便示范下次怎样问更准确。"

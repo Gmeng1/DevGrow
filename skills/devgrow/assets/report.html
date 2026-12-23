@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DevGrow · 一周回顾</title>
+<style>
+:root{--ink:#152f2c;--dim:#526b65;--forest:#123e35;--green:#04614b;--paper:#f7f9f5;--line:#d9e2da;--lime:#d3f195}
+*{box-sizing:border-box}body{margin:0;font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,p,blockquote{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(29px,4vw,40px);letter-spacing:-.03em;line-height:1.4;margin-top:3px}h2{font-size:21px;line-height:1.5;letter-spacing:-.015em}h3{font-size:17px}
+button,input,select{font:inherit;font-size:14px;color:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 14px;background:white}button,select,summary{cursor:pointer}button:hover{border-color:#548574}button{font-weight:550;white-space:nowrap}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dc7a37;outline-offset:3px}
+[hidden]{display:none!important}header{border-bottom:1px solid var(--line);background:#fffefa}
+.wrap{width:min(936px,92%);margin:auto}.row,.top,.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{min-height:72px}.brand,nav{display:flex;align-items:center;gap:10px}.brand{font-size:23px;letter-spacing:-1px;font-weight:750}
+nav{gap:24px;align-self:stretch}nav button{align-self:stretch;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--dim);padding:3px 2px 0;font-size:15px}
+nav button[aria-pressed=true]{color:var(--green);font-weight:700;border-color:var(--green)}
+.flag{font-size:12px;color:var(--green);padding:4px 12px;border-radius:30px;background:#e6f2e4;border:1px solid #d3e4d2}
+.intro{margin:38px 0 23px;align-items:end}small,footer,.dim{font-size:14px;color:var(--dim)}.label{color:var(--green);font-size:13px;font-weight:680;letter-spacing:.045em}
+.switch{display:flex;gap:3px;background:#e6ece4;border-radius:11px;padding:4px}.switch button{border:1px solid transparent;background:transparent;padding:7px 12px;color:var(--dim)}
+.switch button[aria-pressed=true]{border-color:#cfdbcf;box-shadow:0 2px 4px #1830230a;background:#fff;color:var(--green)}
+.card{border:1px solid var(--line);border-radius:20px;background:white;overflow:hidden;box-shadow:0 5px 14px #14392304}
+.block{padding:26px 32px}.lead{background:var(--forest);color:white;position:relative;isolation:isolate;overflow:hidden}
+.lead:after{content:"";width:224px;height:224px;border-radius:50%;border:1px solid #d4f8bd44;box-shadow:0 0 0 23px #d4f8bd0a,0 0 0 46px #d4f8bd09,0 0 0 69px #d4f8bd08;position:absolute;top:-115px;right:-69px;z-index:-1}
+.lead .label{color:var(--lime)}.lead h2{font-size:clamp(22px,3vw,27px);margin-top:7px}.lead p{margin-top:8px;color:#e4f4e9}
+.question{font-size:clamp(19px,2.5vw,23px);line-height:1.62;font-weight:610;letter-spacing:-.01em;margin-top:8px;user-select:text}
+.thought{background:#f0f6ed;border-left:3px solid #4e8b6d;border-radius:0 10px 10px 0;padding:15px 20px;margin-top:21px}.thought p{margin-top:4px}
+.copy{font-size:13px;color:var(--green);padding:5px 11px}.primary{background:var(--forest);color:white;border-color:var(--forest)}
+details{border-top:1px solid var(--line);padding:17px 32px}summary{font-weight:600;color:var(--green);font-size:15px}
+details p,details .row{margin-top:12px}#continue{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+#weekly .question{font-size:19px;padding-left:17px;border-left:3px solid #448265;margin-top:15px}
+.next{background:#eff5eb;border-top:1px solid var(--line)}.next p,.block>.dim{margin-top:6px}
+#notes{margin-top:16px;border-radius:15px;background:white;border:1px solid var(--line)}
+#query{flex:1;min-width:100px}#rows article{border-top:1px solid var(--line);padding:15px 0}#rows p{margin-top:4px}#count{display:block;margin:14px 0 8px}
+.domain{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:19px 32px;border-bottom:1px solid var(--line);align-items:start}
+.domain:last-child{border:none}.domain h3{color:var(--green)}.domain p{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}.domain p+p{margin-top:7px}
+footer.wrap{margin-top:26px;padding:17px 0 30px;border-top:1px solid var(--line);font-size:12px}
+@media(max-width:720px){.wrap{width:91%}.top{gap:5px;min-height:64px;padding-top:9px}nav{order:3;width:100%;justify-content:space-around}nav button{padding:8px 3px;font-size:14px}.brand{font-size:21px}.block,.domain{padding:19px}.domain{display:block}.domain h3{font-size:14px;margin-bottom:6px}.intro{margin:23px 0 16px}.switch{width:100%}.switch button{flex:1;font-size:13px;padding:7px 3px}.thought{padding:12px 15px}details{padding:15px 18px}button,select{padding:7px 10px}.row{gap:8px}.flag{font-size:11px}.card{border-radius:16px}#weekly .question{font-size:17px}#notes .row{gap:5px}}
+@media print{body{background:white}.wrap{width:100%}button,nav,#notes,.switch{display:none!important}.card{box-shadow:none}.block,.domain{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#123e35"/><path d="M12 29V11h7a9 9 0 0 1 0 18h-7Z" fill="none" stroke="#e8f6d7" stroke-width="3.2"/><path d="M17 23q.3-8 9-8 0 8-9 8" fill="#b9e87b"/><path d="M17 23l-2.5 4" stroke="#b9e87b" stroke-width="2"/></svg>DevGrow</div>
+<nav hidden aria-label="视图"><button data-view="coach">日常工作</button><button data-view="weekly">一周回顾</button><button data-view="profile">月度画像</button></nav>
+<span class="flag" id="badge">本地报告</span>
+</div></header>
+<main class="wrap">
+<section id="coach" hidden>
+ <div class="intro"><div><div class="label">工作示例　/　提问与判断</div><h1>把需求问到点上</h1></div>
+ <div class="switch" id="cases" role="group" aria-label="选择工作场景"></div></div>
+ <div class="card" aria-live="polite">
+  <div class="block lead"><div class="label">最初的需求</div><h2 id="request"></h2></div>
+  <div class="block">
+   <div class="row"><strong class="label">可以直接这样问</strong><button id="copy" class="copy">复制问法</button></div>
+   <p class="question" id="question"></p>
+   <div class="thought"><h3 id="method"></h3><p id="reason"></p></div>
+  </div>
+  <details id="more"><summary>同一个判断还能用在哪？</summary>
+    <p id="transfer"></p>
+    <div class="row" id="continue"><strong>接着上次的经验</strong><div class="switch" id="periods" role="group" aria-label="模拟历史"><button>无记录</button><button>上周末</button><button>本周末</button></div></div>
+    <p id="follow"></p>
+  </details>
+ </div>
+</section>
+<section id="weekly" hidden>
+ <div class="intro"><div><div class="label" id="dates"></div><h1>一周回顾</h1></div>
+ <div class="row"><button id="print">打印</button><button class="primary" id="download">下载 Markdown ↓</button></div></div>
+ <div class="card">
+  <div class="block lead"><div class="label">这一周</div><h2 id="headline"></h2><p id="evidence"></p></div>
+  <div id="body">
+   <div class="block"><strong class="label">下次可以这样问</strong><p id="why" class="dim"></p><blockquote class="question" id="ask"></blockquote></div>
+   <div class="block next"><strong class="label">再往前一步</strong><p id="direction"></p></div>
+  </div>
+ </div>
+ <details id="notes"><summary id="toggle"></summary>
+ <div class="row"><input id="query" type="search" aria-label="搜索本周记录" placeholder="搜索主题、场景或别名"><select id="filter" aria-label="证据阶段"><option value="">全部阶段</option></select></div>
+ <small id="count" aria-live="polite"></small><div id="rows"></div></details>
+</section>
+<section id="profile" hidden>
+ <div class="intro"><div><div class="label" id="month"></div><h1>月度能力画像</h1></div></div>
+ <div class="card"><div class="block lead"><div class="label">有记录的主题</div><h2 id="highlight"></h2></div><div id="domains"></div></div>
+ <p class="dim" style="margin-top:15px">只显示当月有记录的主题，阶段取截至月末的最高证据。没有记录的领域不做评价。</p>
+</section>
+<noscript>请使用支持 JavaScript 的浏览器，或查看 Markdown 版周报。</noscript>
+</main>
+<footer class="wrap row"><span id="notice"></span><span>DevGrow　·　v0.3.0</span></footer>
+<script type="application/json" id="data">__DEVGROW_DATA__</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const {demo,report:r,levels,areas,aliases,month,markdown}=JSON.parse(by('data').textContent);
+const put=(parent,t,value,cls)=>{const n=document.createElement(t);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;parent.append(n);return n};
+const set=(id,text)=>by(id).textContent=text;
+const tabs=[...document.querySelectorAll('[data-view]')];
+function view(){
+ const key=location.hash.slice(1),id=demo?(tabs.some(b=>b.dataset.view===key)?key:'coach'):'weekly';
+ tabs.forEach(b=>{const selected=b.dataset.view===id;b.setAttribute('aria-pressed',String(selected));by(b.dataset.view).hidden=!selected});
+ window.scrollTo(0,0);
+}
+tabs.forEach(b=>b.onclick=()=>{location.hash=b.dataset.view});
+window.addEventListener('hashchange',view);
+if(demo){
+ document.querySelector('nav').hidden=false;set('badge','离线演示 · 虚构案例');document.title='DevGrow · 提问与判断';
+ let current=0,period=2;
+ function mark(id,active){[...by(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)))}
+ function update(){
+  const c=demo[current],state=c.continuation[period];
+  mark('cases',current);mark('periods',period);
+  ['request','question','method','reason','transfer'].forEach(k=>set(k,c[k]));
+  set('copy','复制问法');
+  set('follow',(levels[state.highest_evidence]||'首次接触')+' · '+(c[state.mode]||c.question));
+ }
+ demo.forEach((c,i)=>put(by('cases'),'button',c.name).onclick=()=>{current=i;update()});
+ [...by('periods').children].forEach((b,i)=>b.onclick=()=>{period=i;update()});
+ by('copy').onclick=async()=>{
+  const value=by('question').textContent;
+  try{await navigator.clipboard.writeText(value);set('copy','已复制')}
+  catch{const range=document.createRange();range.selectNodeContents(by('question'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);set('copy','已选中，请复制')}
+ };
+ update();set('month',month.month+'　/　按需查看');
+ const changes=[];
+ for(const [key,d] of Object.entries(month.domains)){
+  if(!d.topics.length)continue;
+  const row=put(by('domains'),'div',undefined,'domain');put(row,'h3',areas[key]);const items=put(row,'div');
+  for(const item of d.topics){
+   const p=put(items,'p'),before=item.start,now=item.level;
+   const text=before&&before!==now?levels[before]+' → '+levels[now]:levels[now]+(item.previous?' · 保持':' · 首次记录');
+   put(p,'span',item.topic);put(p,'span',text,'label');
+   if(before&&before!==now)changes.push(item.topic);
+  }
+ }
+ set('highlight',changes.length?changes.join('、')+' 有了新证据':'从这个月的记录开始');
+}
+set('notice',demo?'内容均为示例，无需登录，不读取你的工作或学习记录。':'文件包含本周记录明细，分享前请检查。');
+const d=r.digest;
+set('dates',r.days[0]+' 至 '+r.days[6]);set('headline',d.message||d.headline);set('evidence',d.evidence||'');
+by('body').hidden=!!d.message;
+if(!d.message){set('why',d.method);set('ask',d.question);set('direction',d.direction)}
+by('notes').hidden=!r.entries.length;set('toggle','查看本周 '+r.entries.length+' 条原始记录');
+Object.entries(levels).forEach(([id,v])=>put(by('filter'),'option',v).value=id);
+const normalize=s=>s.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+function filter(){
+ const q=normalize(by('query').value),level=by('filter').value;
+ const rows=r.entries.filter(e=>(!level||e.level===level)&&[e.topic,e.scene,e.lesson,e.evidence,e.next,areas[e.area],...(Object.hasOwn(aliases,e.topic)?aliases[e.topic]:[])].some(s=>normalize(s).includes(q))).reverse();
+ by('rows').replaceChildren();set('count',rows.length?'显示 '+rows.length+' 条':'没有匹配记录');
+ rows.forEach(e=>{
+  const article=put(by('rows'),'article');put(article,'h3',e.topic+' · '+levels[e.level]);
+  put(article,'small',e.date+' · '+areas[e.area]+' · '+e.scene);put(article,'p',e.lesson);
+  if(e.evidence)put(article,'p','依据 · '+e.evidence,'dim');if(e.next)put(article,'p',e.next,'dim');
+ });
+}
+by('notes').ontoggle=()=>{if(by('notes').open)filter()};
+by('query').oninput=by('filter').onchange=filter;
+by('print').onclick=()=>window.print();
+by('download').onclick=()=>{
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([markdown],{type:'text/markdown;charset=utf-8'}));
+ a.href=url;a.download='devgrow-'+(demo?'demo-':'')+r.days[0]+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+view();
+</script>
+</body>
+</html>

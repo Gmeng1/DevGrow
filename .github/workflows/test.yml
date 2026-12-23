@@ -1,0 +1,30 @@
+name: DevGrow checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ['3.10', '3.12', '3.14']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test the CLI, learner model and reports
+        run: python -B -m unittest discover -s tests -v
+      - name: Check that the offline demo is up to date
+        run: |
+          python -B tools/build_demo.py
+          git diff --exit-code -- examples

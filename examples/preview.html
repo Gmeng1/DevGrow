@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DevGrow · 一周回顾</title>
+<style>
+:root{--ink:#152f2c;--dim:#526b65;--forest:#123e35;--green:#04614b;--paper:#f7f9f5;--line:#d9e2da;--lime:#d3f195}
+*{box-sizing:border-box}body{margin:0;font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,p,blockquote{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(29px,4vw,40px);letter-spacing:-.03em;line-height:1.4;margin-top:3px}h2{font-size:21px;line-height:1.5;letter-spacing:-.015em}h3{font-size:17px}
+button,input,select{font:inherit;font-size:14px;color:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 14px;background:white}button,select,summary{cursor:pointer}button:hover{border-color:#548574}button{font-weight:550;white-space:nowrap}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dc7a37;outline-offset:3px}
+[hidden]{display:none!important}header{border-bottom:1px solid var(--line);background:#fffefa}
+.wrap{width:min(936px,92%);margin:auto}.row,.top,.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{min-height:72px}.brand,nav{display:flex;align-items:center;gap:10px}.brand{font-size:23px;letter-spacing:-1px;font-weight:750}
+nav{gap:24px;align-self:stretch}nav button{align-self:stretch;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--dim);padding:3px 2px 0;font-size:15px}
+nav button[aria-pressed=true]{color:var(--green);font-weight:700;border-color:var(--green)}
+.flag{font-size:12px;color:var(--green);padding:4px 12px;border-radius:30px;background:#e6f2e4;border:1px solid #d3e4d2}
+.intro{margin:38px 0 23px;align-items:end}small,footer,.dim{font-size:14px;color:var(--dim)}.label{color:var(--green);font-size:13px;font-weight:680;letter-spacing:.045em}
+.switch{display:flex;gap:3px;background:#e6ece4;border-radius:11px;padding:4px}.switch button{border:1px solid transparent;background:transparent;padding:7px 12px;color:var(--dim)}
+.switch button[aria-pressed=true]{border-color:#cfdbcf;box-shadow:0 2px 4px #1830230a;background:#fff;color:var(--green)}
+.card{border:1px solid var(--line);border-radius:20px;background:white;overflow:hidden;box-shadow:0 5px 14px #14392304}
+.block{padding:26px 32px}.lead{background:var(--forest);color:white;position:relative;isolation:isolate;overflow:hidden}
+.lead:after{content:"";width:224px;height:224px;border-radius:50%;border:1px solid #d4f8bd44;box-shadow:0 0 0 23px #d4f8bd0a,0 0 0 46px #d4f8bd09,0 0 0 69px #d4f8bd08;position:absolute;top:-115px;right:-69px;z-index:-1}
+.lead .label{color:var(--lime)}.lead h2{font-size:clamp(22px,3vw,27px);margin-top:7px}.lead p{margin-top:8px;color:#e4f4e9}
+.question{font-size:clamp(19px,2.5vw,23px);line-height:1.62;font-weight:610;letter-spacing:-.01em;margin-top:8px;user-select:text}
+.thought{background:#f0f6ed;border-left:3px solid #4e8b6d;border-radius:0 10px 10px 0;padding:15px 20px;margin-top:21px}.thought p{margin-top:4px}
+.copy{font-size:13px;color:var(--green);padding:5px 11px}.primary{background:var(--forest);color:white;border-color:var(--forest)}
+details{border-top:1px solid var(--line);padding:17px 32px}summary{font-weight:600;color:var(--green);font-size:15px}
+details p,details .row{margin-top:12px}#continue{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+#weekly .question{font-size:19px;padding-left:17px;border-left:3px solid #448265;margin-top:15px}
+.next{background:#eff5eb;border-top:1px solid var(--line)}.next p,.block>.dim{margin-top:6px}
+#notes{margin-top:16px;border-radius:15px;background:white;border:1px solid var(--line)}
+#query{flex:1;min-width:100px}#rows article{border-top:1px solid var(--line);padding:15px 0}#rows p{margin-top:4px}#count{display:block;margin:14px 0 8px}
+.domain{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:19px 32px;border-bottom:1px solid var(--line);align-items:start}
+.domain:last-child{border:none}.domain h3{color:var(--green)}.domain p{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}.domain p+p{margin-top:7px}
+footer.wrap{margin-top:26px;padding:17px 0 30px;border-top:1px solid var(--line);font-size:12px}
+@media(max-width:720px){.wrap{width:91%}.top{gap:5px;min-height:64px;padding-top:9px}nav{order:3;width:100%;justify-content:space-around}nav button{padding:8px 3px;font-size:14px}.brand{font-size:21px}.block,.domain{padding:19px}.domain{display:block}.domain h3{font-size:14px;margin-bottom:6px}.intro{margin:23px 0 16px}.switch{width:100%}.switch button{flex:1;font-size:13px;padding:7px 3px}.thought{padding:12px 15px}details{padding:15px 18px}button,select{padding:7px 10px}.row{gap:8px}.flag{font-size:11px}.card{border-radius:16px}#weekly .question{font-size:17px}#notes .row{gap:5px}}
+@media print{body{background:white}.wrap{width:100%}button,nav,#notes,.switch{display:none!important}.card{box-shadow:none}.block,.domain{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#123e35"/><path d="M12 29V11h7a9 9 0 0 1 0 18h-7Z" fill="none" stroke="#e8f6d7" stroke-width="3.2"/><path d="M17 23q.3-8 9-8 0 8-9 8" fill="#b9e87b"/><path d="M17 23l-2.5 4" stroke="#b9e87b" stroke-width="2"/></svg>DevGrow</div>
+<nav hidden aria-label="视图"><button data-view="coach">日常工作</button><button data-view="weekly">一周回顾</button><button data-view="profile">月度画像</button></nav>
+<span class="flag" id="badge">本地报告</span>
+</div></header>
+<main class="wrap">
+<section id="coach" hidden>
+ <div class="intro"><div><div class="label">工作示例　/　提问与判断</div><h1>把需求问到点上</h1></div>
+ <div class="switch" id="cases" role="group" aria-label="选择工作场景"></div></div>
+ <div class="card" aria-live="polite">
+  <div class="block lead"><div class="label">最初的需求</div><h2 id="request"></h2></div>
+  <div class="block">
+   <div class="row"><strong class="label">可以直接这样问</strong><button id="copy" class="copy">复制问法</button></div>
+   <p class="question" id="question"></p>
+   <div class="thought"><h3 id="method"></h3><p id="reason"></p></div>
+  </div>
+  <details id="more"><summary>同一个判断还能用在哪？</summary>
+    <p id="transfer"></p>
+    <div class="row" id="continue"><strong>接着上次的经验</strong><div class="switch" id="periods" role="group" aria-label="模拟历史"><button>无记录</button><button>上周末</button><button>本周末</button></div></div>
+    <p id="follow"></p>
+  </details>
+ </div>
+</section>
+<section id="weekly" hidden>
+ <div class="intro"><div><div class="label" id="dates"></div><h1>一周回顾</h1></div>
+ <div class="row"><button id="print">打印</button><button class="primary" id="download">下载 Markdown ↓</button></div></div>
+ <div class="card">
+  <div class="block lead"><div class="label">这一周</div><h2 id="headline"></h2><p id="evidence"></p></div>
+  <div id="body">
+   <div class="block"><strong class="label">下次可以这样问</strong><p id="why" class="dim"></p><blockquote class="question" id="ask"></blockquote></div>
+   <div class="block next"><strong class="label">再往前一步</strong><p id="direction"></p></div>
+  </div>
+ </div>
+ <details id="notes"><summary id="toggle"></summary>
+ <div class="row"><input id="query" type="search" aria-label="搜索本周记录" placeholder="搜索主题、场景或别名"><select id="filter" aria-label="证据阶段"><option value="">全部阶段</option></select></div>
+ <small id="count" aria-live="polite"></small><div id="rows"></div></details>
+</section>
+<section id="profile" hidden>
+ <div class="intro"><div><div class="label" id="month"></div><h1>月度能力画像</h1></div></div>
+ <div class="card"><div class="block lead"><div class="label">有记录的主题</div><h2 id="highlight"></h2></div><div id="domains"></div></div>
+ <p class="dim" style="margin-top:15px">只显示当月有记录的主题，阶段取截至月末的最高证据。没有记录的领域不做评价。</p>
+</section>
+<noscript>请使用支持 JavaScript 的浏览器，或查看 Markdown 版周报。</noscript>
+</main>
+<footer class="wrap row"><span id="notice"></span><span>DevGrow　·　v0.3.0</span></footer>
+<script type="application/json" id="data">{"report": {"days": ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20"], "entries": [{"id": "0000000003", "date": "2026-12-14", "area": "product", "level": "seen", "topic": "需求验证", "scene": "导入按钮被重复点击", "lesson": "先看重复提交是在等待时发生，还是在报错后发生。两种原因对应不同的设计。", "evidence": "", "next": "找出能区分等待焦虑和失败重试的信号。"}, {"id": "0000000004", "date": "2026-12-14", "area": "engineering", "level": "explained", "topic": "幂等性", "scene": "批量导入", "lesson": "同一批次的重试应返回原任务状态。", "evidence": "我能解释按钮置灰为何无法处理响应丢失。", "next": ""}, {"id": "0000000005", "date": "2026-12-15", "area": "engineering", "level": "applied", "topic": "幂等性", "scene": "导入失败重试", "lesson": "重试复用同一批次编号，主动新建导入则换编号。", "evidence": "我模拟了服务端成功但回执丢失的情况，重试两次后仍只有一个任务。", "next": "同一批次编号带了不同文件，该返回哪种提示？"}, {"id": "0000000006", "date": "2026-12-16", "area": "ai", "level": "applied", "topic": "流式输出", "scene": "客服等待体验", "lesson": "首段可读的时间和全文完成时间要分开测。", "evidence": "我给测试页加了两个计时点，验证第一段在全文前可见。", "next": ""}, {"id": "0000000007", "date": "2026-12-17", "area": "agent", "level": "seen", "topic": "工具权限", "scene": "查询工单", "lesson": "模型可选择查询工具，执行端仍需独立检查访问权限。", "evidence": "", "next": "区分模型拒答与工具执行端拒绝访问。"}, {"id": "0000000008", "date": "2026-12-18", "area": "engineering", "level": "reused", "topic": "幂等性", "scene": "消息重发", "lesson": "在新场景区分同一消息的自动重试和用户主动再次发送。", "evidence": "我把导入任务的重试规则迁移到消息重发，分别验证了重试与新建。", "next": ""}, {"id": "0000000009", "date": "2026-12-18", "area": "data", "level": "explained", "topic": "指标口径", "scene": "客服效果复盘", "lesson": "转人工率下降时还要检查退出率和重复求助率。", "evidence": "我能举出入口变难找导致转人工率下降的反例。", "next": "观察同类问题在 24 小时内是否再次求助，定义怎样算同一个问题。"}], "topics": 5, "applied": 2, "new": 3, "digest": {"headline": "幂等性 · 接触过 → 已迁移", "evidence": "我把导入任务的重试规则迁移到消息重发，分别验证了重试与新建。", "method": "先分清用户的意图。相同的两次操作，可能是一次失败重试，也可能是用户主动再做一次。", "question": "如果服务端已经成功，回执却丢了，如何让重试复用原结果，同时允许用户主动再提交一次？", "direction": "重试策略 · 区分临时不可用和参数错误，分别确认重试上限、退避与停止条件。"}}, "aliases": {"流式输出": ["流式传输", "Streaming", "streaming output", "流式响应"], "工具权限": ["tool authorization", "工具授权"], "幂等性": ["幂等", "idempotency", "idempotence"], "需求验证": ["需求假设验证", "feature validation"], "指标口径": ["指标定义", "metric definition", "metric definitions"]}, "areas": {"engineering": "工程设计", "ai": "AI 应用", "agent": "智能体", "data": "数据分析", "product": "需求发现", "business": "商业判断"}, "levels": {"seen": "接触过", "explained": "能解释", "applied": "已应用", "reused": "已迁移"}, "demo": [{"name": "AI 客服", "topic": "流式输出", "method": "把等待拆开看", "request": "客服回复太慢，帮我加个打字效果。", "question": "请测出从提交问题到首段有用文字可见的时间，看看能否在全文生成前就显示这一段。", "reason": "等全文到齐才逐字播放，用户仍要等那么久。把“什么时候能读”写进需求，就能验收流式输出有没有帮到用户。", "deep": "服务端发出首段、浏览器收到首段和页面出现文字，哪两个时刻之间等得最久？", "mentor": "如果第一句话只是一句问候，提前显示它会让用户更快解决问题吗？", "transfer": "手机相册打开很慢时，先分别量首张照片可见和全部照片载入的时间。两段等待对应不同的优化。", "continuation": [{"mode": "light", "can_log": true, "highest_evidence": null}, {"mode": "deep", "can_log": true, "highest_evidence": "seen"}, {"mode": "mentor", "can_log": true, "highest_evidence": "applied"}]}, {"name": "重复提交", "topic": "幂等性", "method": "想一次失败后的情况", "request": "用户总是重复点导入，把按钮置灰吧。", "question": "如果服务端已经导入成功，页面却没收到回执，怎样保证重试不会重复导入，同时允许用户主动新建一批？", "reason": "置灰只能阻止当前页面的连点。重试时仍然要识别同一批次，这才能保证一次操作只产生一次结果。", "deep": "能否模拟一次成功后丢失回执，分别验证重试和主动新建会产生几个任务？", "mentor": "如果同一个批次号关联了两个不同文件，还应该直接复用原来的成功结果吗？", "transfer": "聊天消息也有同样的区别。断网后重发应复用原消息，用户主动再发一次则要创建新消息。", "continuation": [{"mode": "light", "can_log": true, "highest_evidence": null}, {"mode": "deep", "can_log": true, "highest_evidence": "seen"}, {"mode": "mentor", "can_log": true, "highest_evidence": "reused"}]}, {"name": "指标决策", "topic": "指标口径", "method": "找一个相反的解释", "request": "转人工率降了，可以扩大机器人客服的使用范围吗？", "question": "对同类首次咨询，转人工减少后，24 小时内再次求助和直接退出的比例有没有上升？", "reason": "如果人工入口变难找，转人工率也会下降。对照另外两项结果，才能判断用户是否真的得到帮助。", "deep": "先按首次咨询去重，再让两组都有完整的 24 小时观察窗口。结论还能成立吗？", "mentor": "把额外的返工和模型费用一起算进去，每解决一个问题还能节省多少钱？", "transfer": "退货申请减少也可能是入口难找。还要核对投诉和重复咨询，才能判断产品质量有没有改善。", "continuation": [{"mode": "light", "can_log": true, "highest_evidence": null}, {"mode": "light", "can_log": true, "highest_evidence": null}, {"mode": "deep", "can_log": true, "highest_evidence": "explained"}]}], "month": {"domains": {"engineering": {"topics": [{"topic": "幂等性", "level": "reused", "date": "2026-12-18", "previous": null, "observed": "reused", "start": "seen"}], "stages": {"seen": 0, "explained": 0, "applied": 0, "reused": 1}, "applied": 1, "path": {"anchor": "幂等性", "level": "reused", "reason": "从最近的经验延伸", "steps": [{"topic": "重试策略", "level": null, "why": "对永久错误反复重试会延长等待，甚至放大故障。", "signal": "区分临时不可用和参数错误，分别确认重试上限、退避与停止条件。", "related": ["幂等性", "请求取消"], "goal": "认识现象", "hint": ""}]}}, "ai": {"topics": [{"topic": "流式输出", "level": "applied", "date": "2026-12-16", "previous": null, "observed": "applied", "start": "seen"}], "stages": {"seen": 0, "explained": 0, "applied": 1, "reused": 0}, "applied": 1, "path": {"anchor": "流式输出", "level": "applied", "reason": "从最近的经验延伸", "steps": [{"topic": "首词元延迟", "level": null, "why": "模型很快返回第一个词元，用户也可能迟迟看不到有用的内容。", "signal": "分别标记首个词元到达和首段有效文字可见的时间，定位中间的等待。", "related": ["流式输出", "回答质量评估"], "goal": "认识现象", "hint": ""}, {"topic": "回答质量评估", "level": null, "why": "提早出现一句问候，不一定让用户更快解决问题。", "signal": "对同一组问题比较答案正确率、有效首段时间和再次求助率。", "related": ["上下文管理", "指标口径", "单位经济模型"], "goal": "认识现象", "hint": ""}]}}, "agent": {"topics": [{"topic": "工具权限", "level": "seen", "date": "2026-12-17", "previous": null, "observed": "seen", "start": "seen"}], "stages": {"seen": 1, "explained": 0, "applied": 0, "reused": 0}, "applied": 0, "path": {"anchor": "工具权限", "level": "seen", "reason": "近期还有一个判断可以验证", "steps": [{"topic": "工具权限", "level": "seen", "why": "模型愿意回答和当前用户有权执行操作是两个问题。", "signal": "在模拟工具中让无权限账号提交格式正确的请求，确认执行端拒绝且不返回受限内容。", "related": ["结果验证", "工具调用"], "goal": "能解释原因", "hint": "区分模型拒答与工具执行端拒绝访问。"}, {"topic": "结果验证", "level": null, "why": "收到成功回执时，目标状态可能还未改变。", "signal": "区分已受理和已完成，核对请求对应的最终状态后再确认成功。", "related": ["工具权限", "幂等性"], "goal": "认识现象", "hint": ""}, {"topic": "工具调用", "level": null, "why": "模型选对工具只代表生成了调用意图。", "signal": "对照调用参数、实际执行回执和最终回答，模拟工具失败时不应报告成功。", "related": ["工具权限", "结果验证", "幂等性"], "goal": "认识现象", "hint": ""}]}}, "data": {"topics": [{"topic": "指标口径", "level": "explained", "date": "2026-12-18", "previous": null, "observed": "explained", "start": "explained"}], "stages": {"seen": 0, "explained": 1, "applied": 0, "reused": 0}, "applied": 0, "path": {"anchor": "指标口径", "level": "explained", "reason": "近期还有一个判断可以验证", "steps": [{"topic": "指标口径", "level": "explained", "why": "分母或统计窗口发生变化，同名指标就可能无法比较。", "signal": "固定人群、分母与观察窗口，同时核对退出率和重复求助率。", "related": ["对照实验", "单位经济模型", "回答质量评估"], "goal": "找到应用条件", "hint": "观察同类问题在 24 小时内是否再次求助，定义怎样算同一个问题。"}, {"topic": "对照实验", "level": null, "why": "上线前后发生的变化也可能来自人群差异或季节变化。", "signal": "核对分组方式、观察窗口和同期干扰，检查主要指标与负面影响。", "related": ["指标口径", "单位经济模型"], "goal": "认识现象", "hint": ""}]}}, "product": {"topics": [{"topic": "需求验证", "level": "seen", "date": "2026-12-14", "previous": null, "observed": "seen", "start": "seen"}], "stages": {"seen": 1, "explained": 0, "applied": 0, "reused": 0}, "applied": 0, "path": {"anchor": "需求验证", "level": "seen", "reason": "近期还有一个判断可以验证", "steps": [{"topic": "需求验证", "level": "seen", "why": "用户提出的功能只是解决问题的一种候选方式。", "signal": "对照用户操作和失败发生的时间，找出能区分两种原因的信号。", "related": ["需求发现", "指标口径"], "goal": "能解释原因", "hint": "找出能区分等待焦虑和失败重试的信号。"}, {"topic": "需求发现", "level": null, "why": "直接照着功能建议开发，可能遗漏用户真正希望避免的损失。", "signal": "确认谁在哪一步受阻、如何绕过、重复出现时要付出多少成本。", "related": ["需求验证", "单位经济模型"], "goal": "认识现象", "hint": ""}]}}, "business": {"topics": [], "stages": {"seen": 0, "explained": 0, "applied": 0, "reused": 0}, "applied": 0, "path": null}}, "count": 9, "path": {"anchor": "指标口径", "level": "explained", "reason": "近期还有一个判断可以验证", "steps": [{"topic": "指标口径", "level": "explained", "why": "分母或统计窗口发生变化，同名指标就可能无法比较。", "signal": "固定人群、分母与观察窗口，同时核对退出率和重复求助率。", "related": ["对照实验", "单位经济模型", "回答质量评估"], "goal": "找到应用条件", "hint": "观察同类问题在 24 小时内是否再次求助，定义怎样算同一个问题。"}, {"topic": "对照实验", "level": null, "why": "上线前后发生的变化也可能来自人群差异或季节变化。", "signal": "核对分组方式、观察窗口和同期干扰，检查主要指标与负面影响。", "related": ["指标口径", "单位经济模型"], "goal": "认识现象", "hint": ""}, {"topic": "单位经济模型", "level": null, "why": "总成本下降时，单次成功服务的成本仍可能上升。", "signal": "把人工、返工与模型费用合计，除以同口径下真正解决的问题数。", "related": ["边际成本", "指标口径"], "goal": "认识现象", "hint": ""}]}, "month": "2026-12", "as_of": "2026-12-31"}, "markdown": "# DevGrow · 每周成长报告\n\n2026-12-14 至 2026-12-20\n\n\u003e 示例周报。所有经历和证据均为虚构。\n\n## 幂等性 · 接触过 → 已迁移\n\n我把导入任务的重试规则迁移到消息重发，分别验证了重试与新建。\n\n## 下次可以这样问\n\n先分清用户的意图。相同的两次操作，可能是一次失败重试，也可能是用户主动再做一次。\n\n\u003e 如果服务端已经成功，回执却丢了，如何让重试复用原结果，同时允许用户主动再提交一次？\n\n## 再往前一步\n\n重试策略 · 区分临时不可用和参数错误，分别确认重试上限、退避与停止条件。\n"}</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const {demo,report:r,levels,areas,aliases,month,markdown}=JSON.parse(by('data').textContent);
+const put=(parent,t,value,cls)=>{const n=document.createElement(t);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;parent.append(n);return n};
+const set=(id,text)=>by(id).textContent=text;
+const tabs=[...document.querySelectorAll('[data-view]')];
+function view(){
+ const key=location.hash.slice(1),id=demo?(tabs.some(b=>b.dataset.view===key)?key:'coach'):'weekly';
+ tabs.forEach(b=>{const selected=b.dataset.view===id;b.setAttribute('aria-pressed',String(selected));by(b.dataset.view).hidden=!selected});
+ window.scrollTo(0,0);
+}
+tabs.forEach(b=>b.onclick=()=>{location.hash=b.dataset.view});
+window.addEventListener('hashchange',view);
+if(demo){
+ document.querySelector('nav').hidden=false;set('badge','离线演示 · 虚构案例');document.title='DevGrow · 提问与判断';
+ let current=0,period=2;
+ function mark(id,active){[...by(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)))}
+ function update(){
+  const c=demo[current],state=c.continuation[period];
+  mark('cases',current);mark('periods',period);
+  ['request','question','method','reason','transfer'].forEach(k=>set(k,c[k]));
+  set('copy','复制问法');
+  set('follow',(levels[state.highest_evidence]||'首次接触')+' · '+(c[state.mode]||c.question));
+ }
+ demo.forEach((c,i)=>put(by('cases'),'button',c.name).onclick=()=>{current=i;update()});
+ [...by('periods').children].forEach((b,i)=>b.onclick=()=>{period=i;update()});
+ by('copy').onclick=async()=>{
+  const value=by('question').textContent;
+  try{await navigator.clipboard.writeText(value);set('copy','已复制')}
+  catch{const range=document.createRange();range.selectNodeContents(by('question'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);set('copy','已选中，请复制')}
+ };
+ update();set('month',month.month+'　/　按需查看');
+ const changes=[];
+ for(const [key,d] of Object.entries(month.domains)){
+  if(!d.topics.length)continue;
+  const row=put(by('domains'),'div',undefined,'domain');put(row,'h3',areas[key]);const items=put(row,'div');
+  for(const item of d.topics){
+   const p=put(items,'p'),before=item.start,now=item.level;
+   const text=before&&before!==now?levels[before]+' → '+levels[now]:levels[now]+(item.previous?' · 保持':' · 首次记录');
+   put(p,'span',item.topic);put(p,'span',text,'label');
+   if(before&&before!==now)changes.push(item.topic);
+  }
+ }
+ set('highlight',changes.length?changes.join('、')+' 有了新证据':'从这个月的记录开始');
+}
+set('notice',demo?'内容均为示例，无需登录，不读取你的工作或学习记录。':'文件包含本周记录明细，分享前请检查。');
+const d=r.digest;
+set('dates',r.days[0]+' 至 '+r.days[6]);set('headline',d.message||d.headline);set('evidence',d.evidence||'');
+by('body').hidden=!!d.message;
+if(!d.message){set('why',d.method);set('ask',d.question);set('direction',d.direction)}
+by('notes').hidden=!r.entries.length;set('toggle','查看本周 '+r.entries.length+' 条原始记录');
+Object.entries(levels).forEach(([id,v])=>put(by('filter'),'option',v).value=id);
+const normalize=s=>s.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+function filter(){
+ const q=normalize(by('query').value),level=by('filter').value;
+ const rows=r.entries.filter(e=>(!level||e.level===level)&&[e.topic,e.scene,e.lesson,e.evidence,e.next,areas[e.area],...(Object.hasOwn(aliases,e.topic)?aliases[e.topic]:[])].some(s=>normalize(s).includes(q))).reverse();
+ by('rows').replaceChildren();set('count',rows.length?'显示 '+rows.length+' 条':'没有匹配记录');
+ rows.forEach(e=>{
+  const article=put(by('rows'),'article');put(article,'h3',e.topic+' · '+levels[e.level]);
+  put(article,'small',e.date+' · '+areas[e.area]+' · '+e.scene);put(article,'p',e.lesson);
+  if(e.evidence)put(article,'p','依据 · '+e.evidence,'dim');if(e.next)put(article,'p',e.next,'dim');
+ });
+}
+by('notes').ontoggle=()=>{if(by('notes').open)filter()};
+by('query').oninput=by('filter').onchange=filter;
+by('print').onclick=()=>window.print();
+by('download').onclick=()=>{
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([markdown],{type:'text/markdown;charset=utf-8'}));
+ a.href=url;a.download='devgrow-'+(demo?'demo-':'')+r.days[0]+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+view();
+</script>
+</body>
+</html>
