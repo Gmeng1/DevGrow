@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 226" width="1120" height="226" role="img" aria-labelledby="title">
+  <title id="title">DevGrow</title>
+  <defs>
+    <linearGradient id="forest" x2="1" y2=".25">
+      <stop stop-color="#0c332e"/>
+      <stop offset="1" stop-color="#155044"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".8" y2=".65">
+      <stop stop-color="#def6a2"/>
+      <stop offset="1" stop-color="#91dca0"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#9edbc0" opacity=".24"/>
+    </pattern>
+    <clipPath id="panel"><rect width="1120" height="226" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#panel)">
+    <rect width="1120" height="226" fill="url(#forest)"/>
+    <rect x="555" width="565" height="226" fill="url(#dots)"/>
+    <g fill="none" stroke="#7dcda9" opacity=".17">
+      <circle cx="934" cy="126" r="106"/>
+      <circle cx="934" cy="126" r="132"/>
+      <circle cx="934" cy="126" r="158"/>
+      <circle cx="934" cy="126" r="184"/>
+    </g>
+    <g transform="translate(64 53) scale(3)">
+      <rect width="40" height="40" rx="12" fill="#ffffff" fill-opacity=".055" stroke="#abddb8" stroke-opacity=".33" stroke-width=".5"/>
+      <path d="M12 29V11h7a9 9 0 0 1 0 18h-7Z" fill="none" stroke="#eff9e4" stroke-width="3.2"/>
+      <path d="M17 23q.3-8 9-8 0 8-9 8" fill="#b9e87b"/>
+      <path d="M17 23l-2.5 4" stroke="#b9e87b" stroke-width="2"/>
+    </g>
+    <text x="210" y="145" fill="#f5fff4" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="93" font-weight="700" letter-spacing="-2">Dev<tspan fill="#c5ee90">Grow</tspan></text>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M600 168h545M708 168c37 0 41-51 78-51h84M792 168c35 0 38 39 78 39h255" stroke="#74b59e" stroke-width="3" opacity=".55"/>
+      <path d="M645 168h183c45 0 50-43 99-43h207" stroke="#c6ee91" stroke-width="4"/>
+      <path d="M935 125V96" stroke="#c6ee91" stroke-width="4"/>
+      <g stroke="#9ed9b4" stroke-width="3" fill="#17483e">
+        <circle cx="660" cy="168" r="7"/>
+        <circle cx="808" cy="117" r="7"/>
+        <circle cx="1012" cy="168" r="7"/>
+        <circle cx="1064" cy="125" r="7"/>
+      </g>
+      <circle cx="790" cy="168" r="9" stroke="#c6ee91" stroke-width="4" fill="#124237"/>
+      <circle cx="935" cy="125" r="22" fill="#c6ee91" fill-opacity=".14"/>
+      <circle cx="935" cy="125" r="11" fill="#c6ee91" stroke="#14483e" stroke-width="4"/>
+      <path d="M935 100Q932 36 1009 32Q1008 101 935 100Z" fill="url(#mint)"/>
+      <path d="M935 100Q930 56 878 57Q877 103 935 100Z" fill="#78cd99"/>
+      <path d="M935 99l46-43M935 99l-34-25" stroke="#296955" stroke-width="3"/>
+      <path d="M709 55l-15 14 15 14m35-28 15 14-15 14m-11-36-13 44" stroke="#a9e7ba" stroke-width="5"/>
+    </g>
+  </g>
+</svg>

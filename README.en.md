@@ -1,55 +1,138 @@
-# DevGrow
+<h1 align="center">
+  <img src="docs/devgrow.svg" alt="DevGrow" width="100%">
+</h1>
 
-**DevGrow is a Codex skill that helps you spot missing assumptions, ask better questions and weigh technical decisions while you work.**
+<h3 align="center">Get better at engineering while AI writes your code.</h3>
 
-v0.3.0 · [简体中文](README.md) · [Try it](#try-it) · [Offline demo](examples/preview.html) · [MIT](LICENSE)
+<p align="center">
+  <a href="README.md">中文</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#try-it">Try it</a> ·
+  <a href="#learning-history">History</a> ·
+  <a href="docs/guide.md" title="Guide in Chinese">Guide</a>
+</p>
 
-## What can I use today?
+**DevGrow is a coding mentor for Codex.** Give Codex your task as usual. It does the work first. When a missing detail could change the design, the acceptance criteria, or the cost, DevGrow explains it in a sentence or two. No learning history required.
 
-**No saved history required.** Describe the task as usual or invoke `$devgrow` explicitly. Codex handles the work first. When a missing condition could change the outcome, DevGrow adds a brief explanation.
+## Can one button prevent two imports?
 
-| Ask | What you get |
+**You ask**
+
+> People keep importing the same file twice. Disable the submit button after the first click.
+
+**DevGrow points out**
+
+> That handles double clicks. What if the import succeeds, the browser never gets the response, and the user refreshes and tries again? Could we write the same rows twice?
+
+**A sharper question for next time**
+
+> Check how the import handles retries. If the first attempt succeeds but the response is lost, can a retry return the original result? Can the user still start a separate import of the same file on purpose?
+
+This is **idempotency**. Retrying the same operation should have the same effect as doing it once. The same question comes up when sending a message or placing an order. How do you tell a retry from a new request?
+
+## Install
+
+On macOS or Linux, clone or download the repository, then run this from its root. The command leaves existing installations untouched.
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+target="$HOME/.agents/skills/devgrow"
+if [ -e "$target" ] || [ -L "$target" ]; then
+  echo "DevGrow already exists. Check the installed version first."
+else
+  cp -R skills/devgrow "$target"
+fi
+```
+
+In a new Codex conversation, describe your task or call `$devgrow` directly.
+
+```text
+$devgrow Should our support bot
+have access to order details?
+Discuss the design only.
+What would change your decision?
+```
+
+<details>
+<summary>Install for one project or upgrade an existing copy</summary>
+
+Copy [skills/devgrow](skills/devgrow) into the target project's `.agents/skills/devgrow` directory. Keep only one active copy. Before upgrading, back up the previous version outside the skill search path. Your v0.2.0 archive and recording preference carry over.
+
+[Codex skill locations](https://developers.openai.com/codex/skills/) · [Upgrade guide (中文)](docs/guide.md#隐私与升级)
+
+</details>
+
+## Where does it help?
+
+| Your question | What DevGrow helps you check |
 | --- | --- |
-| “Make ‘faster chat replies’ testable.” | A measurable outcome and a request you can reuse. |
-| “Will disabling the import button prevent duplicates?” | A failure case to check, such as a retry after a lost acknowledgment. |
-| “The server streams. Why does the page show everything at once?” | A way to distinguish transport delays from rendering delays. |
-| “The refund agent got a success response. Has the money arrived?” | A check that separates request acceptance from the final outcome. |
-| “Fewer customers ask for a human. Should we expand the bot?” | An alternative explanation and a way to check repeat contacts and abandonment. |
-| “Should we pay for a stronger coding model?” | A comparison of cost per accepted task, including retries, review and rework. |
+| “Our chatbot feels slow. Add a typing effect?” | **Requirements.** Do users need the first useful sentence sooner, or the whole answer sooner? |
+| “The server streams. Why does the answer appear all at once?” | **Debugging.** Compare when the server sends a chunk, the browser receives it, and the page displays it. |
+| “The refund agent got a success response. Has the money arrived?” | **Agent actions.** Which status confirms settlement? A successful response may only mean the request was accepted. |
+| “Fewer people ask for a human. Should we expand the bot?” | **Metrics.** Check repeat contacts and abandonment. Hiding the handoff button could also explain the drop. |
+| “Is a more expensive coding model worth it?” | **Trade-offs.** Compare cost per accepted task, including retries, reviews, and rework. |
 
-Ask for a deeper explanation or request the result alone. Simple edits, emergencies and strict output formats skip the lesson. Full feature risk reviews, architecture decisions and dashboard plans can use relevant specialist skills when available. No extra skill is required.
-
-## One example
-
-“Make the chatbot type out its answer.” Waiting for the entire answer and then animating it can leave the initial delay unchanged. Try asking for this instead.
-
-> Measure the time from submission to the first useful passage on screen. Can we show it before the full answer is generated?
-
-[![Work examples](docs/preview.png)](examples/preview.html)
+Ask for a deeper explanation or say “just the result.” DevGrow skips coaching for simple edits, emergencies, and strict output formats. It can work with specialist skills for feature reviews, architecture, and dashboard planning, but works on its own.
 
 ## Try it
 
-Save [preview.html](examples/preview.html) and open it locally. It contains fictional cases and prewritten responses. Select a scenario and expand the example to see the same reasoning in a different context. The host model produces coaching in the conversation language. The CLI, examples and reports are currently in Chinese.
+Save [preview.html](examples/preview.html) and open it locally. Switch between chat latency, duplicate submissions, and a misleading metric. Expand a case to see how the lesson applies elsewhere.
 
-Copy [skills/devgrow](skills/devgrow) to `~/.agents/skills/devgrow` for personal use or `.agents/skills/devgrow` for a project. Back up an existing version outside the skill search path first. See [Codex skills](https://developers.openai.com/codex/skills/) for installation locations. In a new conversation, try this.
+<details>
+<summary>Preview the offline demo (中文)</summary>
 
-```text
-$devgrow Help me decide if our customer service agent needs order lookup.
-Keep this to a design discussion. What assumption could change the decision?
-```
+[![DevGrow demo showing time to first useful text in a chat interface](docs/preview.png)](examples/preview.html)
 
-## Review only when useful
+</details>
 
-**Ongoing recording is off by default.** “Save just this decision” creates one local note. “Keep recording useful new decisions” lets DevGrow refer to prior evidence on the same topic across sessions and save new insights, corrections and practice. “Skip this one” pauses it for the task.
+The demo uses fictional records and scripted responses. It never reads your notes. Codex coaches you in the language of your conversation. The demo, command-line output, and reports are currently in Chinese.
 
-| Ask | What you get |
+## Learning history
+
+**Ongoing recording is off by default.** You can save a single note or opt into follow-up across sessions. Notes, history, and reports require Python 3.10+ and use only the standard library.
+
+| Goal | Ask Codex |
 | --- | --- |
-| “What should I learn next about streaming?” | A [suggested path](examples/path.md) based on your notes, or an introductory direction for a new topic. |
-| “What changed last week?” | A [weekly review](examples/weekly.md) with one change, a question and a next step when evidence exists. Export as Markdown, HTML or JSON. |
-| “Show this month and my overall progress.” | A [monthly review](examples/monthly.md) of active topics and a [cumulative profile](examples/profile.md) across six domains. |
-| “Turn recording off and list my last three notes.” | Automatic recording and history use stop. Past notes remain available for explicit queries or deletion by ID. |
+| Save once | “Save just this decision about streaming.” |
+| Continue across sessions | “Keep recording useful new decisions.” Say “skip this one” at any time. |
+| [Find a next step](examples/path.md) | “Based on my notes, what should I learn next about streaming?” |
+| [Review a week](examples/weekly.md) | “Which decision got new evidence last week? What should I ask next time?” |
+| [Review a month](examples/monthly.md) or [see your profile](examples/profile.md) | “Show me what changed this month and my overall progress.” |
+| Manage notes | “Turn recording off and list my last three notes.” You can also delete a note by ID. |
 
-The four stages are exposure, explanation, application and transfer. Work completed by the assistant alone counts as exposure. Higher stages require your own evidence. Reports run on demand. DevGrow does not import old conversations, automatically schedule a curriculum or push reports. The [manual](docs/guide.md) covers additional commands.
+<details>
+<summary><strong>Exposure → Explanation → Application → Transfer</strong> across real tasks</summary>
+
+Consider the duplicate import again.
+
+- **Exposure** — Codex fixed the bug and you saw the solution.
+- **Explanation** — You explained why disabling the button cannot handle a lost response.
+- **Application** — You simulated the lost response and verified that retrying created no extra rows.
+- **Transfer** — You applied the same idea to messaging and tested both retries and intentional resends.
+
+DevGrow adjusts its explanations to the evidence you provide. A task completed by the assistant alone counts as exposure. Turning recording off stops automatic saving and use of history. Your previous notes remain available.
+
+</details>
+
+<details>
+<summary>Weekly reports and progress profiles (中文)</summary>
+
+A weekly review highlights one change, a better question, and a next step. Export it as Markdown, HTML, or JSON. The monthly view covers active topics. The cumulative profile shows the highest supported stage for each topic across six domains.
+
+Reports run on demand and flag missing evidence. DevGrow does not scan old conversations, schedule a curriculum, or push reports.
+
+[![Weekly review using fictional notes](docs/weekly.png)](examples/weekly.md)
+
+[![Cumulative profile using fictional notes](docs/profile.png)](examples/profile.md)
+
+</details>
+
+<details>
+<summary>Local storage, privacy, and CLI commands</summary>
+
+The scripts make no network calls. Notes and preferences are stored as plaintext in `~/.devgrow/state.json` by default. Use `DEVGROW_HOME` to isolate projects. Tool output can enter the host model's context. HTML exports include all notes for the week, even when collapsed. Review them before sharing.
+
+Run these commands from the repository root.
 
 ```sh
 python3 -B skills/devgrow/scripts/devgrow.py status
@@ -58,6 +141,10 @@ python3 -B skills/devgrow/scripts/devgrow.py profile --month 2026-12
 python3 -B -m unittest discover -s tests -v
 ```
 
-Local tools require Python 3.10+ and use only the standard library. The plaintext archive defaults to `~/.devgrow/state.json`. Use `DEVGROW_HOME` to isolate projects. Scripts make no network calls. Your assistant may receive tool output. HTML exports include all notes from that week. Review before sharing. Turning recording off retains past entries. Use `history` and `forget` to remove a note by its full ID.
+Use `history` to find a note and `forget` with its full ID to remove it.
 
-[What's new](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Skill](skills/devgrow/SKILL.md)
+</details>
+
+---
+
+[DevGrow v0.3.0](CHANGELOG.md) · [Skill instructions](skills/devgrow/SKILL.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
