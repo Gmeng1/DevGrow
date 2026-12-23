@@ -141,4 +141,4 @@ DevGrow 根据你提供的证据调整讲解深度。只有助手完成了工作
 
 ---
 
-[DevGrow v0.3.0](CHANGELOG.md) · [技能规则](skills/devgrow/SKILL.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
+[DevGrow v0.3.0](CHANGELOG.md) · [技能规则](skills/devgrow/SKILL.md) · [Agensi 免费版打包说明](platforms/agensi/README.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE)

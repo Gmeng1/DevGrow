@@ -1,0 +1,86 @@
+{
+  "name": "DevGrow — AI Coding Mentor",
+  "summary": "Turn a vague feature request, bug report or rollout decision into one sharper question and a check you can run, right in your coding conversation.",
+  "price": "Free",
+  "categories": [
+    "Education & Learning",
+    "Code Quality & Review",
+    "Testing & Debugging"
+  ],
+  "tags": [
+    "coding mentor",
+    "acceptance criteria",
+    "debugging",
+    "engineering judgment",
+    "AI coding",
+    "product metrics"
+  ],
+  "useCases": [
+    "Write acceptance tests for a retry after a lost response",
+    "Find why a streaming answer appears all at once",
+    "Check whether a support bot is ready for wider rollout"
+  ],
+  "actions": [
+    "Rewrite a vague request as a testable requirement.",
+    "Expose a failure case that a proposed fix could miss.",
+    "Trace a delay across system boundaries and pick the next measurement.",
+    "Compare technical options and explain what would change the recommendation.",
+    "Check whether a product metric has another plausible explanation."
+  ],
+  "audience": [
+    {
+      "who": "Developers working with AI",
+      "benefit": "Catch a missing acceptance test before the implementation starts.",
+      "prompt": "Can disabling the import button prevent duplicate jobs if the response is lost?"
+    },
+    {
+      "who": "Engineers debugging a slow interface",
+      "benefit": "Locate the next measurement before changing the code.",
+      "prompt": "The server streams, but the page stays blank. How can I separate network buffering from rendering delay?"
+    },
+    {
+      "who": "Product leads",
+      "benefit": "Check what a metric actually proves before rolling out a change.",
+      "prompt": "Fewer customers ask for a human. What else could explain that drop?"
+    }
+  ],
+  "compatibility": "Use with a connected agent that can load Agensi skills. Coaching needs only the current conversation. No Python, extra accounts or paid Agensi tools required.",
+  "technical": "The package contains Markdown instructions and an MIT license. DevGrow itself runs no scripts, makes no network requests and writes no learning history. Any work on your project follows your agent's existing permissions.",
+  "faq": [
+    {
+      "question": "How do I start?",
+      "answer": "Ask your connected agent to use DevGrow on a specific engineering decision. In a fresh chat, ask for DevGrow again and include any context you want to reuse."
+    },
+    {
+      "question": "Will I get a lesson with every answer?",
+      "answer": "No. You can ask for just the result. When a detail changes the decision, DevGrow usually adds a sentence or two. Ask for a walkthrough if you want the reasoning."
+    },
+    {
+      "question": "Can it remember what I learned?",
+      "answer": "This edition uses the current conversation. Ask for a recap to carry into another chat. It does not save a journal or generate reports from past sessions."
+    }
+  ],
+  "cases": [
+    {
+      "label": "Requirements",
+      "title": "One click. Two imports?",
+      "request": "People keep importing the same file twice. Can we disable the button?",
+      "insight": "A disabled button stops double clicks. If the server finished the job but the response got lost, a refresh can still start a second import.",
+      "question": "Can a retry return the original job while a deliberate new import of the same file creates a new one?"
+    },
+    {
+      "label": "Debugging",
+      "title": "Where did the four seconds go?",
+      "request": "The server starts streaming in 300 ms. The chat stays blank for four seconds.",
+      "insight": "Track the same reply at three points. When did the server send a useful chunk, when did the browser receive it, and when was it visible?",
+      "question": "If the browser gets the text early, what keeps the page from showing it until the end?"
+    },
+    {
+      "label": "Product metrics",
+      "title": "Fewer handoffs. Better support?",
+      "request": "Fewer customers ask for a person after our redesign. Can we roll it out to everyone?",
+      "insight": "The new design may have made the handoff button harder to find. Compare similar issues before and after the change.",
+      "question": "Did repeat contacts within 24 hours and abandoned chats also fall for those customers?"
+    }
+  ]
+}

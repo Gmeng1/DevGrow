@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevGrow · Agensi 免费版上架资料</title>
+<style>
+:root{--pine:#103e34;--leaf:#18694e;--stroke:#d8e1d9;--muted:#516a61;--page:#f6f8f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:#172f28;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(980px,92%);margin:0 auto 5rem}
+a{color:var(--leaf);text-underline-offset:4px}
+button,.download{font:inherit;font-size:14px;line-height:1.4;cursor:pointer;border:1px solid #bdcec2;border-radius:8px;padding:8px 14px;background:white;color:var(--pine);text-decoration:none}
+button:hover,.download:hover{border-color:var(--leaf)}
+button:focus-visible,a:focus-visible{outline:3px solid #308461;outline-offset:4px}
+.download,button[aria-pressed=true]{background:var(--pine);color:white}
+header,.row,.tabs,.brand{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--stroke);padding:22px 0}
+.brand{font-size:22px;font-weight:750;letter-spacing:-.03em;color:var(--pine)}
+.brand img{width:40px}
+.brand small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.18;letter-spacing:-.035em;margin:30px 0 12px}
+h2{margin:38px 0 12px;font-size:23px;letter-spacing:-.02em}
+h3{font-size:16px}
+p{color:var(--muted)}
+nav{display:flex;gap:8px 23px;flex-wrap:wrap;padding:10px 0}
+nav a{font-size:15px;font-weight:600}
+.intro{display:grid;gap:8px}
+.meta{font-size:14px;padding:15px 18px;border:1px solid var(--stroke);border-radius:10px;background:#edf4ec}
+.field{padding:15px 20px;margin:10px 0;background:white;border:1px solid var(--stroke);border-radius:10px}
+.value{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px;line-height:1.6}
+.field .row{gap:8px;align-items:baseline}
+.field small{color:var(--muted);font-size:13px;font-weight:400}
+.field button{padding:4px 10px}
+.tabs{margin:18px 0 12px;gap:8px}
+.tabs a{font-size:14px;margin-left:auto}
+#showcase{container-type:inline-size}
+.card{overflow:hidden;position:relative;border-radius:2cqw;background:#fff;color:#133a31;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;aspect-ratio:16/9}
+.hero{height:43%;background:linear-gradient(110deg,#0b372e,#125343);color:white;position:relative;padding:3.15cqw 5cqw;overflow:hidden}
+.hero::after{position:absolute;content:"";width:30cqw;height:30cqw;right:-6cqw;top:-17cqw;border:1px solid #b9e87b40;border-radius:50%;box-shadow:0 0 0 2cqw #c9ed9010,0 0 0 4cqw #c9ed900a,0 0 0 6cqw #c9ed9009}
+.headline{font-size:4.35cqw;line-height:1.1;letter-spacing:-.04em;margin:2.7cqw 0 1.1cqw;font-weight:760}
+.kicker{display:flex;align-items:center;gap:1.1cqw;position:relative;z-index:1;font-size:2.1cqw;line-height:1.3;font-weight:720;letter-spacing:-.03em}
+.kicker img{width:3.35cqw;outline:1px solid #ffffff45;border-radius:1cqw}
+.kicker span{font-size:1.32cqw;letter-spacing:.09em;color:#d6f395;text-transform:uppercase;margin-left:auto}
+.request{font-size:2.02cqw;line-height:1.4;letter-spacing:-.01em;color:#e0f3e7;max-width:87cqw}
+.body{padding:3cqw 5cqw}
+.caption{font-size:1.32cqw;letter-spacing:.11em;line-height:1.3;text-transform:uppercase;color:#16674a;font-weight:760}
+.note{font-size:2.13cqw;line-height:1.4;color:#29473c;letter-spacing:-.015em;margin-top:.7cqw}
+.callout{position:absolute;bottom:3.5cqw;left:5cqw;right:5cqw;padding:1.65cqw 2.4cqw;border-left:.38cqw solid #70b17e;border-radius:0 1cqw 1cqw 0;background:#edf6e9}
+.ask{font-size:2.22cqw;font-weight:650;line-height:1.34;letter-spacing:-.015em;margin-top:.65cqw}
+#phone{display:none}
+footer{padding-top:22px;color:var(--muted);font-size:14px}
+@media(max-width:640px){body{font-size:15px}.brand small{display:none}.field{padding:14px}.field small{display:block}.tabs a{margin:0}.tabs button{padding:6px 9px}#phone{display:block;margin-top:12px;background:#fff;padding:16px;border-radius:8px}#phone p+p{margin-top:10px}}
+body.shot main>:not(#showcase),body.shot #phone{display:none}
+body.shot main{width:1200px;margin:0}
+body.shot .card{border-radius:0}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><img src="media/logo.png" alt="">DevGrow <small>Agensi · 免费版上架资料</small></div><a href="DevGrow-Agensi.zip" download class="download">下载技能 ZIP</a></header>
+<section class="intro">
+<h1 id="title" lang="en"></h1>
+<p>只上传 DevGrow-Agensi.zip。图标、示例图和英文文案分别填入上架表单。下方的中文提示仅供你使用。</p>
+<nav><a href="#media">素材</a><a href="#basics">信息</a><a href="#about">介绍</a><a href="#example">示例</a><a href="#faq">问答</a></nav>
+<div class="meta">选择 <b>Free</b>，核对自动识别的权限和工具。此版无需额外工具或收款账户。提交前确认名称可用，商品文案不放外链。</div>
+</section>
+<h2 id="media">展示素材</h2>
+<div class="row"><p>选择一张英文示例图预览。文案为场景演示，完整试用回答见下方。</p><a href="media/logo.png" download>下载图标 · 512 × 512</a></div>
+<div class="tabs" id="tabs"><a id="art" download>下载当前示例图 ↓</a></div>
+<div id="showcase" lang="en">
+<article class="card" aria-live="polite">
+  <div class="hero">
+    <div class="kicker"><img src="media/logo.png" alt="">DevGrow<span id="label"></span></div>
+    <h3 class="headline" id="headline"></h3>
+    <div class="request" id="request"></div>
+  </div>
+  <div class="body">
+    <div class="caption">What to check</div><div id="insight" class="note"></div>
+    <div class="callout"><div class="caption">A better question</div><div id="question" class="ask"></div></div>
+  </div>
+</article>
+<div id="phone"></div>
+</div>
+<h2 id="basics">基本信息</h2>
+<div id="fields"></div>
+<footer>本地资料页 · 不会提交到平台。复制按钮仅复制对应英文字段，网页关闭前请在平台确认保存结果。</footer>
+</main>
+<script type="application/json" id="data">__LISTING_DATA__</script>
+<script>
+const el = id => document.getElementById(id)
+const data = JSON.parse(el('data').textContent)
+el('title').textContent = data.name
+const make = (parent, tag, text) => {
+  const result = document.createElement(tag)
+  result.textContent = text || ''
+  parent.appendChild(result)
+  return result
+}
+function show(index) {
+  const example = data.cases[index]
+  el('label').textContent = '0' + (index + 1) + ' / ' + example.label
+  el('headline').textContent = example.title
+  el('request').textContent = '“' + example.request + '”'
+  el('insight').textContent = example.insight
+  el('question').textContent = example.question
+  el('art').href = 'media/' + data.images[index]
+  el('phone').replaceChildren()
+  for (const text of [example.request,example.insight,example.question]) make(el('phone'),'p',text)
+  el('tabs').querySelectorAll('button').forEach((b,i) => b.setAttribute('aria-pressed', String(i===index)))
+}
+for(const [i,name] of ['重复导入','流式输出','指标判断'].entries()){
+  const b=make(el('tabs'),'button',name)
+  b.onclick=()=>show(i)
+}
+el('tabs').appendChild(el('art'))
+const shot=Number(new URLSearchParams(location.search).get('shot'))
+if(Number.isInteger(shot) && shot>0 && shot<=data.cases.length) document.body.classList.add('shot')
+show(document.body.classList.contains('shot') ? shot-1 : 0)
+function field(label, value, hint='') {
+  const box = make(el('fields'),'section')
+  box.className = 'field'
+  const row = make(box,'div')
+  row.className = 'row'
+  const heading = make(row,'h3',label)
+  if (hint) make(heading,'small','  '+hint)
+  const btn = make(row,'button','复制')
+  btn.setAttribute('aria-label','复制 '+label)
+  const paragraph = make(box,'div',value)
+  paragraph.className = 'value'
+  paragraph.lang = 'en'
+  btn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(value)
+      btn.textContent = '已复制'
+    } catch {
+      const range=document.createRange()
+      range.selectNodeContents(paragraph)
+      const selection=window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      btn.textContent='已选中，请手动复制'
+    }
+    setTimeout(()=>btn.textContent='复制',2300)
+  }
+}
+const section = (id, title) => {make(el('fields'),'h2',title).id=id}
+field('Name',data.name,data.name.length+'/60')
+field('Summary',data.summary,data.summary.length+'/300')
+field('Categories',data.categories.join(', '),'按顺序选择分类')
+field('Tags',data.tags.join(', '))
+field('Use cases',data.useCases.join('\n'))
+section('about','商品介绍')
+data.actions.forEach((v,i)=>field('What it does · '+(i+1),v))
+field('About this skill',data.about,'Markdown')
+field('Compatibility note',data.compatibility)
+field('Technical details',data.technical)
+section('audience','适用人群')
+data.audience.forEach(({who,benefit,prompt},i)=>field('Who it’s for · '+(i+1),[who,benefit,prompt].join('\n'),'依次填写人群、收益和问法'))
+section('example','完整示例')
+make(el('fields'),'p','来自本地技能试用的完整问答。使用虚构场景，未经平台线上测试。')
+field('See it in action · Request',data.prompt)
+field('See it in action · Response',data.answer)
+section('faq','常见问题')
+data.faq.forEach(({question,answer},i)=>field('FAQ · '+(i+1),question+'\n'+answer))
+</script>
+</body>
+</html>

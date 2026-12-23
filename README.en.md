@@ -147,4 +147,4 @@ Use `history` to find a note and `forget` with its full ID to remove it.
 
 ---
 
-[DevGrow v0.3.0](CHANGELOG.md) · [Skill instructions](skills/devgrow/SKILL.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[DevGrow v0.3.0](CHANGELOG.md) · [Skill instructions](skills/devgrow/SKILL.md) · [Build the free Agensi edition](platforms/agensi/README.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
